@@ -1,0 +1,78 @@
+U-Boot 2024.10 (Dec 19 2026 - 11:57:52 +0100)
+
+DRAM:  947 MiB (effective 1.9 GiB)
+RPI 4 Model B (0xb03115)
+Core:  213 devices, 16 uclasses, devicetree: board
+MMC:   mmcnr@7e300000: 1, mmc@7e340000: 0
+Loading Environment from FAT... Unable to read "uboot.env" from mmc0:1...
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   eth0: ethernet@7d580000
+
+PCIe BRCM: link up, 5.0 Gbps x1 (SSC)
+starting USB...
+Bus xhci_pci: Register 5000420 NbrPorts 5
+Starting the controller
+USB XHCI 1.00
+scanning bus xhci_pci for devices... 2 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot:  0
+Card did not respond to voltage select! : -110
+No EFI system partition
+No EFI system partition
+Failed to persist EFI variables
+No EFI system partition
+Failed to persist EFI variables
+No EFI system partition
+Failed to persist EFI variables
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'mmc 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Card did not respond to voltage select! : -110
+ethernet@7d580000 Waiting for PHY auto negotiation to complete......... TIMEOUT !
+bcmgenet: PHY startup failed: -110
+ethernet@7d580000 Waiting for PHY auto negotiation to complete......... TIMEOUT !
+bcmgenet: PHY startup failed: -110
+U-Boot> print env
+## Error: "env" not defined
+U-Boot> env print
+arch=arm
+baudrate=115200
+board=rpi
+board_name=4 Model B
+board_rev=0x11
+board_rev_scheme=1
+board_revision=0xB03115
+boot_targets=mmc usb pxe dhcp
+bootcmd=bootflow scan
+bootdelay=2
+cpu=armv8
+dfu_alt_info=u-boot.bin fat 0 1;uboot.env fat 0 1; config.txt fat 0 1;Image fat 0 1
+dhcpuboot=usb start; dhcp u-boot.uimg; bootm
+ethact=ethernet@7d580000
+ethaddr=d8:3a:dd:9c:60:d3
+fdt_addr=2eff1e00
+fdt_addr_r=0x02600000
+fdt_high=ffffffffffffffff
+fdtcontroladdr=3ac33b60
+fdtfile=broadcom/bcm2711-rpi-4-b.dtb
+initrd_high=ffffffffffffffff
+kernel_addr_r=0x00080000
+loadaddr=0x1000000
+preboot=pci enum; usb start;
+pxefile_addr_r=0x02500000
+ramdisk_addr_r=0x02700000
+scriptaddr=0x02400000
+serial#=1000000003bd4f83
+soc=bcm283x
+stderr=serial,vidconsole
+stdin=serial,usbkbd
+stdout=serial,vidconsole
+usb_ignorelist=0x1050:*,
+usbethaddr=d8:3a:dd:9c:60:d3
+vendor=raspberrypi
+
+Environment size: 852/16380 bytes
+U-Boot>
